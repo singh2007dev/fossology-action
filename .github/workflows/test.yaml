@@ -6,6 +6,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -14,7 +17,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v2
 
-      - name: Run action
+      - name: Verify action default scan_mode
+        run: |
+          python3 -c "
+          import yaml
+          with open('action.yaml') as f:
+              action = yaml.safe_load(f)
+          default_mode = action['inputs']['scan_mode'].get('default', None)
+          assert default_mode != 'diff', 'scan_mode default cannot be \"diff\"'
+          assert default_mode == '', f'scan_mode default must be empty, got {default_mode!r}'
+          print('Default scan_mode verified:', repr(default_mode))
+          "
+
+      - name: Run action (repo scan)
         uses: ./
         with:
           scan_mode: "repo"

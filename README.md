@@ -46,7 +46,7 @@ You can learn more about CI Scanners in fossology [here](https://github.com/foss
 scan_mode:
   description: "Run the scan in one of the following modes: repo, differential, scan-only-deps, scan-dir"
   required: false
-  default: "diff"
+  default: ""
 scanners:
   description: "One of the scanner to invoke: nomos, copyright, keyword, ojo"
   required: false
