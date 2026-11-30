@@ -30,6 +30,7 @@ jobs:
           "
 
       - name: Run action (repo scan)
+        if: github.event_name == 'push'
         uses: ./
         with:
           scan_mode: "repo"
